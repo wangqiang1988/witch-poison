@@ -1,0 +1,5 @@
+server.log
+server.pid
+tests/artifacts/
+node_modules/
+.DS_Store

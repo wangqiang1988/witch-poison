@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#120c1c">
+  <meta name="description" content="女巫的毒药：2–4 人同屏的英语单词小游戏。每人秘密选一个单词下毒，轮流猜词，翻到别人的毒药就出局。内置小学 1–6 年级 480 个核心词，带音标、释义与发音。">
+  <title>女巫的毒药 · 小学英语单词大作战</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a1027'/%3E%3Cpath d='M25 12h14v9l10 23c2 5-1 9-6 9H21c-5 0-8-4-6-9l10-23v-9Z' fill='%237ce8b5'/%3E%3Crect x='23' y='9' width='18' height='6' rx='3' fill='%23f3c969'/%3E%3Ccircle cx='28' cy='40' r='3' fill='%231a1027'/%3E%3Ccircle cx='37' cy='44' r='2.2' fill='%231a1027'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 图标精灵 -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M4 5.6c2.7-.8 5.4-.4 8 1.2 2.6-1.6 5.3-2 8-1.2v12.6c-2.7-.8-5.4-.4-8 1.2-2.6-1.6-5.3-2-8-1.2V5.6Z"/>
+      <path d="M12 6.8v12.6"/>
+    </symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24">
+      <path d="M4 9.4v5.2h3.4l4.4 3.5V5.9L7.4 9.4H4Z"/>
+      <path d="M15.2 9.2a4 4 0 0 1 0 5.6"/>
+      <path d="M17.9 6.5a8 8 0 0 1 0 11"/>
+    </symbol>
+    <symbol id="i-volume-x" viewBox="0 0 24 24">
+      <path d="M4 9.4v5.2h3.4l4.4 3.5V5.9L7.4 9.4H4Z"/>
+      <path d="m15.6 9.4 5 5.2M20.6 9.4l-5 5.2"/>
+    </symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24">
+      <path d="M9 4.5H4.5V9M15 4.5h4.5V9M15 19.5h4.5V15M9 19.5H4.5V15"/>
+    </symbol>
+    <symbol id="i-collapse" viewBox="0 0 24 24">
+      <path d="M4.5 9H9V4.5M19.5 9H15V4.5M19.5 15H15v4.5M4.5 15H9v4.5"/>
+    </symbol>
+    <symbol id="i-help" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M9.5 9.2a2.6 2.6 0 1 1 3.9 2.2c-.9.5-1.4 1-1.4 2"/>
+      <circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M4 12h15M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24">
+      <path d="M20 12H5M11 6l-6 6 6 6"/>
+    </symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24">
+      <path d="M4 9.4v5.2h3.4l4.4 3.5V5.9L7.4 9.4H4Z"/>
+      <path d="M15.2 9.2a4 4 0 0 1 0 5.6"/>
+      <path d="M17.9 6.5a8 8 0 0 1 0 11"/>
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24">
+      <path d="M2.6 12S6 6.2 12 6.2 21.4 12 21.4 12 18 17.8 12 17.8 2.6 12 2.6 12Z"/>
+      <circle cx="12" cy="12" r="2.7"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3.2 19 6v5.4c0 4.4-2.8 7.8-7 9.4-4.2-1.6-7-5-7-9.4V6l7-2.8Z"/>
+      <path d="m9 12 2.1 2.1L15.2 10"/>
+    </symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+      <path d="M5 19c0-8 5-13 14-14 1 9-4 14-12 14"/>
+      <path d="M5 19c3-5 6-8 10-10"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.6 4.4 4.3L19 7.2"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path d="M20 7.5V12h-4.5"/>
+      <path d="M4 16.5V12h4.5"/>
+      <path d="M6.3 8.3A7 7 0 0 1 19 11.4M17.7 15.7A7 7 0 0 1 5 12.6"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.5"/>
+      <path d="m16 16 4.2 4.2"/>
+    </symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24">
+      <path d="M12 2.8c.7 5.4 3.1 7.8 8.4 8.4-5.3.7-7.7 3.1-8.4 8.5-.7-5.4-3.1-7.8-8.4-8.5 5.3-.6 7.7-3 8.4-8.4Z"/>
+      <path d="M19 16.5c.2 1.9 1 2.7 2.8 2.9-1.8.2-2.6 1-2.8 2.8-.2-1.8-1-2.6-2.8-2.8 1.8-.2 2.6-1 2.8-2.9Z"/>
+    </symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24">
+      <path d="M9.2 18.2h5.6M10.2 21h3.6"/>
+      <path d="M8.4 14.9a6 6 0 1 1 7.2 0c-.8.6-1.2 1.2-1.2 2.2h-4.8c0-1-.4-1.6-1.2-2.2Z"/>
+    </symbol>
+    <symbol id="i-skull" viewBox="0 0 24 24">
+      <path d="M12 3.2c-4.6 0-8 3.2-8 7.6 0 2.8 1.5 4.7 3.4 5.8v2.2c0 1 .8 1.9 1.9 1.9h5.4c1.1 0 1.9-.9 1.9-1.9v-2.2c1.9-1.1 3.4-3 3.4-5.8 0-4.4-3.4-7.6-8-7.6Z"/>
+      <circle cx="9" cy="11" r="1.5" fill="currentColor" stroke="none"/>
+      <circle cx="15" cy="11" r="1.5" fill="currentColor" stroke="none"/>
+      <path d="M11 17.6v2.4M13 17.6v2.4"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="m12 3.4 2.6 5.4 6 .9-4.3 4.2 1 5.9-5.3-2.8-5.3 2.8 1-5.9-4.3-4.2 6-.9L12 3.4Z"/>
+    </symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24">
+      <path d="M8 4.5h8v4.8a4 4 0 0 1-8 0V4.5Z"/>
+      <path d="M8 6H5.2v1.6A3.2 3.2 0 0 0 8.4 10.8M16 6h2.8v1.6a3.2 3.2 0 0 1-3.2 3.2M12 13.3v4.2M8.8 19.5h6.4"/>
+    </symbol>
+  </svg>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-glow glow-a"></div>
+    <div class="ambient-glow glow-b"></div>
+    <div class="ambient-stars"></div>
+    <span class="firefly f1"></span>
+    <span class="firefly f2"></span>
+    <span class="firefly f3"></span>
+    <span class="firefly f4"></span>
+    <span class="firefly f5"></span>
+    <span class="firefly f6"></span>
+  </div>
+
+  <div class="app">
+    <header class="site-header">
+      <button class="brand" id="brandBtn" type="button" data-action="brand-home" aria-label="女巫的毒药，返回首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40">
+            <path d="M15.5 6.5h9v5.2l6.7 15.2c1.6 3.7-.8 7.1-4.5 7.1H13.3c-3.7 0-6.1-3.4-4.5-7.1l6.7-15.2V6.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <rect x="13.5" y="3.5" width="13" height="4.6" rx="2.3" fill="currentColor"/>
+            <path d="M12.2 24.5c2.4 1.6 5 2.3 7.8 2.3s5.4-.7 7.8-2.3l1.4 3.2c-2.8 1.8-5.9 2.7-9.2 2.7s-6.4-.9-9.2-2.7l1.4-3.2Z" fill="currentColor" opacity=".75"/>
+            <circle cx="17" cy="28.8" r="1.35" fill="#1a1027"/>
+            <circle cx="23" cy="28.8" r="1.35" fill="#1a1027"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>女巫的毒药</strong>
+          <small>WITCH'S POISON</small>
+        </span>
+      </button>
+
+      <nav class="header-tools" aria-label="工具">
+        <button class="icon-btn" id="wordbookBtn" type="button" data-action="open-wordbook" aria-label="打开单词魔法书" title="单词魔法书">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"></use></svg>
+        </button>
+        <button class="icon-btn" id="soundBtn" type="button" data-action="toggle-sound" aria-label="关闭音效" aria-pressed="true" title="音效：开">
+          <svg class="icon icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-volume"></use></svg>
+          <svg class="icon icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-volume-x"></use></svg>
+        </button>
+        <button class="icon-btn" id="fullscreenBtn" type="button" data-action="toggle-fullscreen" aria-label="全屏游戏" aria-pressed="false" title="全屏游戏">
+          <svg class="icon icon-fs-enter" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-expand"></use></svg>
+          <svg class="icon icon-fs-exit" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-collapse"></use></svg>
+        </button>
+        <button class="rules-btn" type="button" data-action="open-rules">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-help"></use></svg>
+          <span>玩法</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <!-- ══════════════ 首页 / 设置 ══════════════ -->
+      <section class="screen setup-screen" id="setupScreen" aria-labelledby="homeTitle">
+        <div class="landing-grid">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow hero-eyebrow"><span class="eyebrow-star">✦</span> 2–4 人同屏 · 小学 1–6 年级英语单词</p>
+              <h1 id="homeTitle">小心，别喝到<br><em>女巫的毒药</em></h1>
+              <p class="lead">每人偷偷选一个单词下毒，再轮流猜词。<br class="br-wide">谁猜中别人的毒药，谁就出局——<br class="br-wide">一边心跳加速，一边把单词记牢。</p>
+              <div class="hero-chips">
+                <span class="hero-chip">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"></use></svg>
+                  480 个小学核心词
+                </span>
+                <span class="hero-chip">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-speaker"></use></svg>
+                  音标 · 释义 · 发音
+                </span>
+                <span class="hero-chip">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg>
+                  无需注册 · 打开即玩
+                </span>
+              </div>
+            </div>
+
+            <div class="hero-art" aria-hidden="true">
+              <svg class="potion-art" viewBox="0 0 520 230" role="img" aria-label="月光下的药剂架：冒着气泡的坩埚和三瓶彩色药水">
+                <defs>
+                  <radialGradient id="artGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0" stop-color="#7ce8b5" stop-opacity=".3"/>
+                    <stop offset="1" stop-color="#7ce8b5" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="artShelf" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#51386b"/>
+                    <stop offset="1" stop-color="#221530"/>
+                  </linearGradient>
+                  <linearGradient id="artGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fae3a4"/>
+                    <stop offset="1" stop-color="#c98d3f"/>
+                  </linearGradient>
+                  <linearGradient id="artMint" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#a9f8d2"/>
+                    <stop offset="1" stop-color="#2fae82"/>
+                  </linearGradient>
+                  <linearGradient id="artRose" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ffb2c0"/>
+                    <stop offset="1" stop-color="#d85676"/>
+                  </linearGradient>
+                  <linearGradient id="artViolet" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#d7c2ff"/>
+                    <stop offset="1" stop-color="#8057d6"/>
+                  </linearGradient>
+                </defs>
+
+                <circle cx="270" cy="118" r="160" fill="url(#artGlow)"/>
+
+                <!-- 弯月与星光 -->
+                <path class="art-moon" d="M443 26c-15 5-25 19-23 35 2 18 19 30 37 25-10 9-25 12-39 6-17-7-26-25-20-42 6-16 23-26 45-24Z" fill="url(#artGold)" opacity=".92"/>
+                <path class="art-star s1" d="m56 30 2.8 7.8 7.8 2.8-7.8 2.8L56 51.2l-2.8-7.8-7.8-2.8 7.8-2.8L56 30Z" fill="#f5d487"/>
+                <path class="art-star s2" d="m466 124 1.9 5.3 5.3 1.9-5.3 1.9-1.9 5.3-1.9-5.3-5.3-1.9 5.3-1.9 1.9-5.3Z" fill="#c6b0ff"/>
+                <circle cx="382" cy="42" r="2" fill="#f5d487" opacity=".65"/>
+                <circle cx="74" cy="108" r="1.6" fill="#c6b0ff" opacity=".7"/>
+                <circle cx="482" cy="72" r="1.5" fill="#f5d487" opacity=".55"/>
+
+                <!-- 搁板 -->
+                <rect x="18" y="196" width="484" height="12" rx="6" fill="url(#artShelf)"/>
+                <rect x="40" y="208" width="440" height="4" rx="2" fill="#120b1c" opacity=".55"/>
+                <ellipse cx="116" cy="195" rx="60" ry="7" fill="#07040c" opacity=".5"/>
+                <ellipse cx="236" cy="195" rx="34" ry="5" fill="#07040c" opacity=".42"/>
+                <ellipse cx="304" cy="195" rx="30" ry="5" fill="#07040c" opacity=".42"/>
+                <ellipse cx="378" cy="195" rx="34" ry="5" fill="#07040c" opacity=".42"/>
+
+                <!-- 坩埚 -->
+                <path d="M68 137c0 35 18 57 48 57s48-22 48-57Z" fill="#1c1328" stroke="#4d3764" stroke-width="2.5"/>
+                <ellipse cx="116" cy="137" rx="52" ry="13" fill="#2e2041" stroke="#5e4479" stroke-width="2.5"/>
+                <ellipse cx="116" cy="138" rx="41" ry="8.5" fill="url(#artMint)"/>
+                <ellipse cx="104" cy="136" rx="11" ry="2.4" fill="#eafff5" opacity=".5"/>
+                <path d="M63 143c-15 3-17 21-5 27M169 143c15 3 17 21 5 27" fill="none" stroke="#4d3764" stroke-width="4" stroke-linecap="round"/>
+                <g fill="#a9f8d2">
+                  <ellipse cx="101" cy="166" rx="4.2" ry="5.2"/>
+                  <ellipse cx="131" cy="166" rx="4.2" ry="5.2"/>
+                </g>
+                <circle cx="102.6" cy="164" r="1.3" fill="#fff"/>
+                <circle cx="132.6" cy="164" r="1.3" fill="#fff"/>
+                <path d="M130 104c8-9-6-15 2-25M99 101c-7-7 4-12-2-19" fill="none" stroke="#d9c7ee" stroke-width="2.2" stroke-linecap="round" opacity=".42"/>
+                <g fill="#b9fbe0" opacity=".85">
+                  <circle class="bubble b1" cx="101" cy="125" r="4.2"/>
+                  <circle class="bubble b2" cx="123" cy="118" r="3"/>
+                  <circle class="bubble b3" cx="138" cy="125" r="2.6"/>
+                  <circle class="bubble b4" cx="113" cy="111" r="2"/>
+                </g>
+
+                <!-- 圆形药水瓶 -->
+                <path d="M226 122c0 3 2 5 5 6 12 6 21 19 21 33 0 20-15 30-34 30s-34-10-34-30c0-14 9-27 21-33 3-1 5-3 5-6v-1h16v1Z" fill="#2b1c3f" stroke="#6c4d8a" stroke-width="2.2"/>
+                <path d="M188 164c0 15 14 23 38 23s38-8 38-23c0-2-.3-4-.8-6-7 6-20 9-37 9s-30-3-37-9c-.5 2-.8 4-.8 6Z" fill="url(#artRose)"/>
+                <rect x="222" y="90" width="20" height="19" rx="4" fill="url(#artGold)"/>
+                <rect x="221" y="107" width="22" height="14" rx="4" fill="#cbb8df" opacity=".72"/>
+                <path d="M207 153c3-8 8-14 15-18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".28"/>
+                <circle cx="222" cy="169" r="3" fill="#ffe0e5" opacity=".7"/>
+                <circle cx="241" cy="175" r="2" fill="#ffe0e5" opacity=".6"/>
+                <path d="M228 182c-5-3-7-6-5-9 2-2 4-1 5 1 1-2 3-3 5-1 2 3 0 6-5 9Z" fill="#fff" opacity=".78"/>
+
+                <!-- 高瓶药水 -->
+                <path d="M290 105h26l3 15c8 5 13 17 13 33v25c0 9-7 15-16 15h-26c-9 0-16-6-16-15v-25c0-16 5-28 13-33l3-15Z" fill="#2b1c3f" stroke="#6c4d8a" stroke-width="2.2"/>
+                <path d="M277 156c8 5 18 7 26 7s18-2 26-7v25c0 7-5 11-12 11h-28c-7 0-12-4-12-11v-25Z" fill="url(#artMint)"/>
+                <rect x="292" y="77" width="22" height="22" rx="4" fill="#cbb8df" opacity=".72"/>
+                <rect x="293" y="63" width="20" height="17" rx="4" fill="url(#artGold)"/>
+                <path d="M285 133c3-8 8-14 13-17" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".25"/>
+                <circle cx="303" cy="166" r="8.5" fill="#1e4a3d" opacity=".55"/>
+                <path d="m299 166 3 3 5-6" fill="none" stroke="#d8ffef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- 锥形瓶药水 -->
+                <path d="M366 119h18l26 55c3 7-2 15-10 15h-50c-8 0-13-8-10-15l26-55Z" fill="#2b1c3f" stroke="#6c4d8a" stroke-width="2.2"/>
+                <path d="M351 163h48l9 18c2 5-2 9-7 9h-52c-5 0-9-4-7-9l9-18Z" fill="url(#artViolet)"/>
+                <rect x="366" y="97" width="18" height="23" rx="4" fill="#cbb8df" opacity=".72"/>
+                <rect x="367" y="83" width="16" height="17" rx="4" fill="url(#artGold)"/>
+                <circle cx="369" cy="173" r="3" fill="#efe2ff" opacity=".65"/>
+                <circle cx="386" cy="181" r="2" fill="#efe2ff" opacity=".55"/>
+                <path d="M367 133l-13 27" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".22"/>
+              </svg>
+            </div>
+          </div>
+
+          <form class="panel setup-card" id="setupForm" novalidate autocomplete="off">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">MAKE YOUR BREW</p>
+                <h2>调制这一局</h2>
+              </div>
+              <span class="panel-rune" aria-hidden="true">✦</span>
+            </div>
+
+            <fieldset class="field">
+              <legend><span class="legend-num">1</span>几位玩家</legend>
+              <div class="segmented" id="countControl" role="group" aria-label="玩家人数">
+                <button type="button" class="seg-btn is-active" data-action="set-count" data-count="2" aria-pressed="true">2 人</button>
+                <button type="button" class="seg-btn" data-action="set-count" data-count="3" aria-pressed="false">3 人</button>
+                <button type="button" class="seg-btn" data-action="set-count" data-count="4" aria-pressed="false">4 人</button>
+              </div>
+              <div class="name-list" id="nameList"></div>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend><span class="legend-num">2</span>单词年级</legend>
+              <div class="band-grid" id="bandControl" role="group" aria-label="单词年级">
+                <button type="button" class="band-btn" data-action="set-band" data-band="12" aria-pressed="false">
+                  <span class="band-title">1–2 年级</span>
+                  <span class="band-sub">启蒙起步</span>
+                </button>
+                <button type="button" class="band-btn" data-action="set-band" data-band="34" aria-pressed="false">
+                  <span class="band-title">3–4 年级</span>
+                  <span class="band-sub">进阶巩固</span>
+                </button>
+                <button type="button" class="band-btn" data-action="set-band" data-band="56" aria-pressed="false">
+                  <span class="band-title">5–6 年级</span>
+                  <span class="band-sub">挑战提升</span>
+                </button>
+                <button type="button" class="band-btn is-active" data-action="set-band" data-band="all" aria-pressed="true">
+                  <span class="band-title">1–6 年级</span>
+                  <span class="band-sub">全部混合</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend><span class="legend-num">3</span>药水卡数量</legend>
+              <div class="segmented segmented-cards" id="cardControl" role="group" aria-label="药水卡数量">
+                <button type="button" class="seg-btn" data-action="set-cards" data-cards="12" aria-pressed="false">12 张<small>轻松</small></button>
+                <button type="button" class="seg-btn is-active" data-action="set-cards" data-cards="16" aria-pressed="true">16 张<small>标准</small></button>
+                <button type="button" class="seg-btn" data-action="set-cards" data-cards="20" aria-pressed="false">20 张<small>烧脑</small></button>
+              </div>
+            </fieldset>
+
+            <button class="primary-btn btn-start" type="submit">
+              开始游戏
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+            <p class="form-note"><span class="pulse-dot" aria-hidden="true"></span>先预习本局单词，再开始秘密下毒 · 每局换一批新词</p>
+          </form>
+        </div>
+
+        <section class="steps" aria-label="游戏流程">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <div class="step-ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"></use></svg></div>
+            <div>
+              <h3>预习本局单词</h3>
+              <p>先看词表、听发音，认识这一局的 12–20 个单词。</p>
+            </div>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <div class="step-ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"></use></svg></div>
+            <div>
+              <h3>每人秘密下毒</h3>
+              <p>轮流拿到设备，悄悄选一个单词。传递时自动遮挡，不怕偷看。</p>
+            </div>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <div class="step-ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-speaker"></use></svg></div>
+            <div>
+              <h3>轮流猜词</h3>
+              <p>大声读出单词再翻牌。安全就记住音标和释义，轮到下一位。</p>
+            </div>
+          </article>
+          <article class="step-card step-danger">
+            <span class="step-num">04</span>
+            <div class="step-ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-skull"></use></svg></div>
+            <div>
+              <h3>踩毒出局</h3>
+              <p>翻到别人的毒药立刻输掉本局；翻到自己的毒药则安全化解。</p>
+            </div>
+          </article>
+        </section>
+
+        <p class="home-footnote">词库覆盖小学 1–6 年级常用词汇，年级按常见教材主题大致划分，仅供学习参考。</p>
+      </section>
+
+      <!-- ══════════════ 战前预习 ══════════════ -->
+      <section class="screen preview-screen" id="previewScreen" hidden aria-labelledby="previewTitle">
+        <div class="screen-head">
+          <div>
+            <p class="eyebrow">ROUND <span id="previewRound">1</span> · 战前预习</p>
+            <h2 id="previewTitle">先认识这 <span class="accent" id="previewCount">16</span> 个单词</h2>
+            <p class="screen-sub">默读一遍，或点小喇叭听发音。记住它们，再去下毒。</p>
+          </div>
+          <button class="ghost-btn" type="button" data-action="preview-back">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+            返回设置
+          </button>
+        </div>
+        <div class="vocab-grid" id="previewGrid"></div>
+        <div class="screen-cta">
+          <p class="cta-tip">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bulb"></use></svg>
+            下毒和猜词时只显示英文与音标，中文释义要等翻牌后才揭晓。
+          </p>
+          <button class="primary-btn" type="button" data-action="start-poison">
+            我记住了，开始布毒
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ══════════════ 秘密下毒 ══════════════ -->
+      <section class="screen choose-screen" id="chooseScreen" hidden aria-labelledby="chooseTitle">
+        <div class="game-head">
+          <div>
+            <p class="eyebrow">ROUND <span id="chooseRound">1</span> · 秘密下毒</p>
+            <h2 id="chooseTitle"><span class="player-name" id="choosePlayerName">玩家 1</span>，选一个单词下毒</h2>
+            <p class="screen-sub">别人翻到它就会出局，你自己翻到它则安全。选好后把设备交给下一位。</p>
+          </div>
+          <div class="phase-badge phase-badge-poison">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"></use></svg>
+            仅当前玩家可见
+          </div>
+        </div>
+        <div class="choice-layout">
+          <div class="card-grid choice-grid" id="chooseGrid"></div>
+          <aside class="panel choice-side" aria-label="毒药选择">
+            <p class="side-cap">你的毒药</p>
+            <div class="chosen-slot is-empty" id="chosenSlot">还没有选择</div>
+            <p class="side-note">选一个别人不容易猜到的词。自己的毒药不会毒到自己。</p>
+            <button class="primary-btn" type="button" id="confirmPoisonBtn" data-action="confirm-poison" disabled>
+              确认毒药，封存！
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ══════════════ 猜词对局 ══════════════ -->
+      <section class="screen guess-screen" id="guessScreen" hidden aria-labelledby="guessTurnName">
+        <div class="game-head">
+          <div>
+            <p class="eyebrow">ROUND <span id="guessRound">1</span> · 猜词阶段</p>
+            <h2 id="guessTitle"><span class="player-name" id="guessTurnName">玩家 1</span>，轮到你猜词</h2>
+            <p class="screen-sub">先大声读出单词，再点开一张药水卡。翻到别人的毒药就出局！</p>
+          </div>
+          <div class="progress-pill" aria-label="翻牌进度">
+            <span>已翻开</span>
+            <b id="guessProgress">0</b>
+            <span class="progress-sep">/</span>
+            <span id="guessTotal">16</span>
+          </div>
+        </div>
+        <div class="mobile-hud" id="mobileHud"></div>
+        <div class="guess-layout">
+          <div class="card-grid guess-grid" id="guessGrid"></div>
+          <aside class="hud" aria-label="对局信息">
+            <section class="panel turn-card" id="turnCard"></section>
+            <section class="panel score-card">
+              <p class="side-cap">记分牌</p>
+              <ul class="score-list" id="scoreList"></ul>
+            </section>
+            <section class="panel mini-tip">
+              <p class="side-cap">记住</p>
+              <ul class="tip-list">
+                <li><span class="tip-dot mint"></span>翻到自己的毒药：安全，但卡片会作废。</li>
+                <li><span class="tip-dot coral"></span>翻到别人的毒药：立刻中毒，本局结束。</li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ══════════════ 结算与回顾 ══════════════ -->
+      <section class="screen result-screen" id="resultScreen" hidden aria-labelledby="resultTitle">
+        <div class="result-hero" id="resultHero"></div>
+        <div class="result-scores" id="resultScores"></div>
+        <section class="review" aria-labelledby="reviewTitle">
+          <div class="screen-head review-head">
+            <div>
+              <p class="eyebrow">WORD REVIEW</p>
+              <h2 id="reviewTitle">本局单词回顾</h2>
+              <p class="screen-sub" id="reviewSub">这一局的单词都在这里。点小喇叭再听一遍，把刚才没记住的词补齐。</p>
+            </div>
+            <button class="ghost-btn" type="button" data-action="open-wordbook">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"></use></svg>
+              打开单词魔法书
+            </button>
+          </div>
+          <div class="vocab-grid review-grid" id="reviewGrid"></div>
+        </section>
+        <div class="result-footer">
+          <button class="primary-btn" type="button" data-action="next-round">
+            再来一局，换一批新词
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"></use></svg>
+          </button>
+          <button class="ghost-btn" type="button" data-action="goto-setup">调整设置</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>女巫的毒药 · 小学英语单词大作战</span>
+      <span class="footer-sep">✦</span>
+      <span>2–4 人同屏 · 480 个小学 1–6 年级核心词</span>
+    </footer>
+  </div>
+
+  <!-- 秘密传递遮挡层（放在所有页面之外，确保能盖住整个视口） -->
+  <div class="cover-layer" id="coverLayer" hidden></div>
+
+  <!-- ══════════════ 弹层：自己的毒药确认 ══════════════ -->
+  <div class="modal-layer" id="ownModal" hidden>
+    <div class="modal-card confirm-card" role="dialog" aria-modal="true" aria-labelledby="ownTitle">
+      <div class="modal-icon own-icon" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24"><use href="#i-shield"></use></svg>
+      </div>
+      <p class="eyebrow">OWN POISON</p>
+      <h2 id="ownTitle">这是你自己的毒药！</h2>
+      <div class="confirm-word" id="ownWord"></div>
+      <p class="modal-text">自己的毒药不会毒到自己，翻开很安全；但翻牌后大家都会知道这张卡已经作废。<br>确定要翻开它吗？</p>
+      <div class="modal-actions">
+        <button class="ghost-btn" type="button" data-action="own-cancel">换一张</button>
+        <button class="primary-btn" type="button" data-action="own-confirm">就选它，安全化解</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 弹层：翻牌结果 ══════════════ -->
+  <div class="modal-layer" id="revealModal" hidden>
+    <div class="modal-card reveal-card" id="revealCard" role="dialog" aria-modal="true" aria-labelledby="revealWord">
+      <div id="revealContent"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 弹层：返回首页确认 ══════════════ -->
+  <div class="modal-layer" id="confirmModal" hidden>
+    <div class="modal-card confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-icon warn-icon" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24"><use href="#i-refresh"></use></svg>
+      </div>
+      <p class="eyebrow">LEAVE THE TABLE?</p>
+      <h2 id="confirmTitle">结束本局，返回首页？</h2>
+      <p class="modal-text" id="confirmText">当前这一局的进度和比分不会保留。</p>
+      <div class="modal-actions">
+        <button class="ghost-btn" type="button" data-action="confirm-cancel">继续游戏</button>
+        <button class="danger-btn" type="button" data-action="confirm-home">结束并返回</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 弹层：单词魔法书 ══════════════ -->
+  <div class="modal-layer" id="wordbookModal" hidden>
+    <div class="modal-card sheet wordbook-sheet" role="dialog" aria-modal="true" aria-labelledby="wordbookTitle">
+      <header class="sheet-head">
+        <div>
+          <p class="eyebrow">WORD LIBRARY</p>
+          <h2 id="wordbookTitle">单词魔法书</h2>
+        </div>
+        <button class="icon-btn sheet-close" type="button" data-action="close-wordbook" aria-label="关闭单词魔法书">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </header>
+      <div class="wb-tabs" id="wbTabs" role="tablist" aria-label="词表范围"></div>
+      <div class="wb-tools" id="wbTools">
+        <label class="search-box" for="wbSearch">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg>
+          <input id="wbSearch" type="search" placeholder="搜索英文或中文，例如 apple / 苹果" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="wb-filters" id="wbFilters" role="group" aria-label="按年级筛选"></div>
+      </div>
+      <p class="wb-meta" id="wbMeta"></p>
+      <div class="wb-list" id="wbList"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 弹层：玩法说明 ══════════════ -->
+  <div class="modal-layer" id="rulesModal" hidden>
+    <div class="modal-card sheet rules-sheet" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+      <header class="sheet-head">
+        <div>
+          <p class="eyebrow">HOW TO PLAY</p>
+          <h2 id="rulesTitle">女巫的毒药 · 玩法</h2>
+        </div>
+        <button class="icon-btn sheet-close" type="button" data-action="close-rules" aria-label="关闭玩法说明">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </header>
+      <div class="rules-body" tabindex="0" role="region" aria-label="玩法说明正文">
+        <p class="rules-lead">2–4 个人用同一台设备轮流玩。每人偷偷选一个单词当毒药，谁翻到<strong>别人</strong>的毒药，谁就出局。</p>
+        <ol class="rule-steps">
+          <li>
+            <span class="rule-num">1</span>
+            <div><h3>先预习单词</h3><p>每局会抽出 12 / 16 / 20 个单词。先看英文、音标和中文，点小喇叭听发音，再开始下毒。</p></div>
+          </li>
+          <li>
+            <span class="rule-num">2</span>
+            <div><h3>每人秘密下毒</h3><p>设备会依次交给每位玩家，其他人请回避。每人选 1 个单词作为自己的毒药。如果两个人恰好选了同一个词，这个词对选它的人都安全。</p></div>
+          </li>
+          <li>
+            <span class="rule-num">3</span>
+            <div><h3>轮流猜词</h3><p>先手每局轮换。轮到你时，先大声读出单词，再点开一张未翻开的卡：</p>
+              <ul class="rule-bullets">
+                <li><span class="dot mint"></span><span><b>普通单词：</b>安全！会显示音标与中文释义，并自动朗读。</span></li>
+                <li><span class="dot gold"></span><span><b>自己的毒药：</b>安全化解，卡片作废。忘了自己的毒药？按住“偷看我的毒药”就能悄悄看一眼。</span></li>
+                <li><span class="dot coral"></span><span><b>别人的毒药：</b>立刻中毒，本局结束。</span></li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <span class="rule-num">4</span>
+            <div><h3>计分与平局</h3><p>中毒的玩家记 1 次中毒，其余玩家各记 1 个胜场。如果所有卡片都被翻完也没人中毒，本局平局。可以一直“再来一局”累计比分，每局都会换一批新词。</p></div>
+          </li>
+        </ol>
+        <div class="rules-note">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bulb"></use></svg>
+          <p><b>学习小贴士：</b>音标以英式（DJ）为主；发音由浏览器语音合成提供，不同设备的音色会略有差别。词库共 480 词，覆盖小学 1–6 年级常用词汇，年级按常见教材主题大致划分，仅作学习参考。</p>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <button class="primary-btn" type="button" data-action="close-rules">知道了，开始玩</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 偷看毒药遮罩 -->
+  <div class="peek-overlay" id="peekOverlay" hidden aria-hidden="true">
+    <div class="peek-card">
+      <p class="eyebrow">SECRET · 只有你能看</p>
+      <p class="peek-owner" id="peekOwner">你的毒药</p>
+      <strong class="peek-word" id="peekWord">apple</strong>
+      <span class="peek-ipa" id="peekIpa">/ˈæpl/</span>
+      <span class="peek-zh" id="peekZh">苹果</span>
+      <p class="peek-hint">松开即可隐藏 · 别让别人看到</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="sr-only" id="srAnnouncer" aria-live="polite"></div>
+
+  <script src="words.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

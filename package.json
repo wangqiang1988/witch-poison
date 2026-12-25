@@ -1,0 +1,11 @@
+{
+  "name": "witch-poison",
+  "version": "1.0.0",
+  "private": true,
+  "description": "女巫的毒药：2–4 人同屏的小学英语单词小游戏，480 个 1–6 年级核心词，带音标、释义与发音。",
+  "scripts": {
+    "start": "python3 server.py --port 4173",
+    "test": "node --test tests/engine.test.mjs",
+    "test:e2e": "node tests/e2e.mjs"
+  }
+}

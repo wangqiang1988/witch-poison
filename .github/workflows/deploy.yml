@@ -1,0 +1,86 @@
+name: CI & Deploy Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test & smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check words.js
+          node --check engine.js
+          node --check app.js
+
+      - name: Run rule engine tests
+        run: node --test tests/engine.test.mjs
+
+      - name: Smoke test static server
+        run: |
+          python3 server.py --port 4173 > server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 0.5
+          done
+          for path in / /index.html /styles.css /words.js /engine.js /app.js; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' "http://127.0.0.1:4173${path}")
+            echo "$path -> $code"
+            test "$code" = "200"
+          done
+          curl -fsS http://127.0.0.1:4173/ | grep -q 'words.js'
+          curl -fsS http://127.0.0.1:4173/ | grep -q 'engine.js'
+          curl -fsS http://127.0.0.1:4173/ | grep -q 'app.js'
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: test
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/configure-pages@v5
+
+      - name: Stage static site
+        run: |
+          mkdir -p _site
+          cp index.html styles.css words.js engine.js app.js _site/
+
+      - name: Upload static site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
