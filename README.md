@@ -73,7 +73,7 @@ gh workflow run deploy.yml -R wangqiang1988/witch-poison
 git add . && git commit -m "Update game" && git push origin main
 ```
 
-首次使用 Pages 时，仓库 Settings → Pages → Build and deployment 的 Source 需要是 **GitHub Actions**（工作流里的 `actions/configure-pages` 通常会自动完成；如未生效，在页面上手动切换即可）。
+首次使用 Pages 时，仓库 Settings → Pages → Build and deployment 的 Source 需要是 **GitHub Actions**。工作流里的 `actions/configure-pages` 已带 `enablement: true`，会自动开启 Pages；如果组织策略不允许自动开启，在页面上手动切换即可。本仓库的 Pages 已开启并部署成功。
 
 ## 启动 / 重启
 
